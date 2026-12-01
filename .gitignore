@@ -1,0 +1,13 @@
+.streamlit/secrets.toml
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Archivos auxiliares locales
+*.bat
+diagnostico.txt
+instalacion_log.txt
+entrenamiento_log.txt
+versiones.txt
+git_log.txt
