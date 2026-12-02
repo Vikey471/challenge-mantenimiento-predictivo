@@ -45,11 +45,18 @@ def detectar_modelo_groq(clave):
     client = Groq(api_key=clave)
     modelos_activos = [
         m.id for m in client.models.list().data
-        if not any(x in m.id.lower() for x in ["whisper", "guard", "tts", "playai", "embed"])
+        if not any(x in m.id.lower() for x in
+                   ["whisper", "guard", "tts", "playai", "embed", "orpheus", "allam", "compound"])
     ]
     if not modelos_activos:
         raise RuntimeError("No hay modelos de texto disponibles en la cuenta de Groq.")
-    return next((m for m in modelos_activos if "llama" in m.lower()), modelos_activos[0])
+    # Orden de preferencia: modelos grandes primero, luego cualquier chat disponible
+    preferencias = ["llama-3.3-70b", "gpt-oss-120b", "llama", "gpt-oss", "kimi", "qwen", "gemma"]
+    for pref in preferencias:
+        for m in modelos_activos:
+            if pref in m.lower():
+                return m
+    return modelos_activos[0]
 
 
 # --- 5. Interfaz ---
